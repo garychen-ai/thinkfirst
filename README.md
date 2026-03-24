@@ -1,67 +1,67 @@
 # thinkfirst
 
-A Claude Code skill that transforms brain dumps into well-structured prompts. Think first, prompt second.
+一個 Claude Code skill，把你腦中的模糊想法轉化成結構化的專業 prompt。先想清楚，再下指令。
 
-## What it does
+## 這是什麼
 
-Most people jump straight into prompting and wonder why AI gives them mediocre output. The problem isn't the AI — it's that they haven't figured out what they actually want.
+大多數人用 AI 的方式是直接丟一句話，然後覺得 AI 產出的東西不夠好。問題不在 AI，在於你自己都沒想清楚要什麼。
 
-**thinkfirst** forces you to slow down. Instead of generating a prompt immediately, it walks you through a structured conversation to clarify your thinking across seven dimensions: outcome, stakes, success criteria, failure modes, hidden context, components, and the hard part. Only after your intent is clear does it produce the prompt.
+**thinkfirst** 會強迫你慢下來。它不會直接幫你寫 prompt，而是先跟你對話，透過七個維度釐清你的意圖：目標、風險、成功標準、失敗模式、隱藏脈絡、任務拆解、最難的部分。等你的想法夠清楚了，它才動手寫 prompt。
 
-The result: prompts that work on the first try, not after five rounds of "that's not what I meant."
+結果：prompt 第一次就能用，不用來回改五輪。
 
-## Install
+## 安裝
 
-### Claude Code (slash command)
+### Claude Code
 
 ```bash
-# Create the skill directory
+# 建立 skill 資料夾
 mkdir -p ~/.claude/skills/thinkfirst
 
-# Copy the skill file
+# 複製 skill 檔案
 cp SKILL.md ~/.claude/skills/thinkfirst/SKILL.md
 ```
 
-Then in Claude Code, just say "help me write a prompt" or invoke `/thinkfirst`.
+裝好之後，在 Claude Code 裡說「help me write a prompt」或直接打 `/thinkfirst` 就能用。
 
-### Manual
+### 其他工具
 
-Copy `SKILL.md` into wherever your AI tool reads skill/system prompt files.
+把 `SKILL.md` 的內容複製到你的 AI 工具的 system prompt 或 skill 目錄裡。
 
-## How it works
+## 運作方式
 
-1. **You brain dump** — describe what you want in plain language, as rough as you like
-2. **It asks questions** — one at a time, conversationally, to fill in the gaps you didn't think about
-3. **It drafts the prompt** — structured, specific, following best practices
-4. **You iterate** — refine until it's right, then copy and use
+1. **你丟想法** — 用白話描述你要什麼，多粗糙都行
+2. **它問問題** — 一次一個，用對話的方式，幫你填補你沒想到的空白
+3. **它寫 prompt** — 結構化、具體、符合 best practices
+4. **你微調** — 覺得哪裡不對就改，滿意了直接複製去用
 
-## The Seven Dimensions
+## 七個維度
 
-These are the areas thinkfirst explores before writing your prompt:
+這是 thinkfirst 在寫 prompt 之前會釐清的七個面向：
 
-| Dimension | What it covers |
-|-----------|---------------|
-| **Outcome** | What you're actually trying to accomplish (not the task, the result) |
-| **Stakes** | Why it matters — determines how much precision the prompt needs |
-| **Success Criteria** | What "done" looks like — format, length, tone, audience |
-| **Failure Modes** | What would make you say "no, that's not it" — becomes constraints |
-| **Hidden Context** | Domain knowledge an outsider wouldn't know — makes it explicit |
-| **Components** | The pieces of the task and their dependencies |
-| **The Hard Part** | Where the judgment calls are — gets the tightest constraints |
+| 維度 | 釐清什麼 |
+|------|---------|
+| **Outcome（目標）** | 你真正想達成什麼（不是任務本身，是最終結果） |
+| **Stakes（風險）** | 這件事多重要 — 決定 prompt 需要多精確 |
+| **Success Criteria（成功標準）** | 「做好了」長什麼樣 — 格式、長度、語氣、受眾 |
+| **Failure Modes（失敗模式）** | 什麼會讓你說「不對，這不是我要的」— 變成 prompt 的限制條件 |
+| **Hidden Context（隱藏脈絡）** | 外人不會知道的背景知識 — 讓它變成 prompt 裡的明確資訊 |
+| **Components（任務拆解）** | 這個任務有哪些部分、彼此的依賴關係 |
+| **The Hard Part（最難的部分）** | 哪裡需要判斷力 — 這裡會拿到最嚴格的限制條件 |
 
-## Example
+## 使用範例
 
-**You say:**
-> I need to write a competitive analysis for my boss
+**你說：**
+> 我要寫一份競爭分析給老闆
 
-**Without thinkfirst**, AI produces a generic 2000-word report with surface-level comparisons.
+**沒有 thinkfirst**，AI 會產出一份 2000 字的泛用報告，比較都在表面。
 
-**With thinkfirst**, it first asks:
-- "What decision is this analysis supposed to inform?"
-- "Who's reading this — just your boss, or will it go to the board?"
-- "What would make this useless to you? Like, what kind of output would you look at and say 'this isn't what I needed'?"
+**用了 thinkfirst**，它會先問你：
+- 「這份分析是要幫老闆做什麼決定？」
+- 「讀的人只有老闆，還是會上到董事會？」
+- 「什麼樣的產出會讓你覺得白做了？」
 
-Then it produces a prompt that gets you exactly what you need on the first try.
+問完之後產出的 prompt，第一次就能拿到你要的東西。
 
 ## License
 
